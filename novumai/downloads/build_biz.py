@@ -66,9 +66,9 @@ WORD=f"""<html><head><style>{CSS}</style></head><body>
 <div class='sc'>One for your fridge, one for the grandparents. The card shows the rule, not the word. Keep the word in your heads.</div>
 </div>{FT}</div></body></html>"""
 
-BIZFT="<div class='ft'><span>AI Aware for Business. Practical AI safety for UK small businesses. Free to share.</span><span>instagram.com/aiaware.uk</span></div>"
+BIZFT="<div class='ft'><span>NovumAI. Practical AI safety for UK small businesses. Free to share.</span><span>novumai.to</span></div>"
 BIZ=f"""<html><head><style>{CSS}</style></head><body>
-<div class='pg'><div class='hd'><div class='brand'>AI<b>.</b> Aware for Business</div><h1>The Small Business <em>AI Safety</em> Checklist</h1><div class='sub'>Ten checks. About an hour. No technical knowledge needed.</div></div>
+<div class='pg'><div class='hd'><div class='brand'>NovumAI</div><h1>The Small Business <em>AI Safety</em> Checklist</h1><div class='sub'>Ten checks. About an hour. No technical knowledge needed.</div></div>
 <div class='bd'>
 <h2>Know what is being used</h2>
 {it("List every AI tool your staff use","Include the free ones on personal accounts and the AI features built into email, documents and phones. Ask, do not assume.")}
@@ -79,7 +79,7 @@ BIZ=f"""<html><head><style>{CSS}</style></head><body>
 {it("Remember that data protection law still applies","If personal data goes into an AI tool, your business remains responsible for it under UK GDPR.")}
 {it("Turn on two-step sign-in","For email, banking and every AI account. It stops most account takeovers.")}
 </div>{BIZFT}</div>
-<div class='pg'><div class='hd' style='padding-bottom:8mm'><div class='brand'>AI<b>.</b> Aware for Business</div><h1 style='font-size:22pt'>People, payments and paperwork</h1></div>
+<div class='pg'><div class='hd' style='padding-bottom:8mm'><div class='brand'>NovumAI</div><h1 style='font-size:22pt'>People, payments and paperwork</h1></div>
 <div class='bd'>
 <h2>Check the output</h2>
 {it("A person reads everything before it reaches a customer","AI can be wrong and still sound certain. Names, prices, dates and legal wording need checking every time.")}
@@ -87,12 +87,12 @@ BIZ=f"""<html><head><style>{CSS}</style></head><body>
 {it("New bank details or an urgent payment? Call back first","Use a number you already hold. Never the number, link or email in the message itself.")}
 {it("Nobody is exempt, including the boss","AI can copy a voice and write a convincing email. Agree a phrase that staff can ask for when an urgent request claims to come from the top.")}
 <h2>Write it down</h2>
-{it("Put your rules on one page and review them every six months","Use the AI Aware one-page policy template. Share it with every member of staff and every new starter.")}
+{it("Put your rules on one page and review them every six months","Use the NovumAI one-page policy template. Share it with every member of staff and every new starter.")}
 <div class='note'><b>This is general guidance, not legal advice.</b> It was checked in December 2026. Tools and rules change, so review it regularly and take professional advice on anything specific to your business.</div>
 </div>{BIZFT}</div></body></html>"""
 def ln(n=1): return "".join("<div style='border-bottom:1.2px solid #b9b2a3;height:8.5mm'></div>" for _ in range(n))
 POL=f"""<html><head><style>{CSS} .sec{{margin-top:5.2mm}} .sec b{{font-size:12pt;display:block;margin-bottom:1.2mm}} .sec p{{font-size:10.6pt;line-height:1.42;color:#33405a}} .two{{display:flex;gap:8mm}} .two>div{{flex:1}} .lab{{font-size:9pt;color:#5a6680;margin-top:1mm}}</style></head><body>
-<div class='pg'><div class='hd' style='padding:11mm 18mm 8mm'><div class='brand'>AI<b>.</b> Aware for Business</div><h1 style='font-size:24pt'>Our AI Policy</h1><div class='sub'>One page. Fill in the blanks, sign it, share it with your team.</div></div>
+<div class='pg'><div class='hd' style='padding:11mm 18mm 8mm'><div class='brand'>NovumAI</div><h1 style='font-size:24pt'>Our AI Policy</h1><div class='sub'>One page. Fill in the blanks, sign it, share it with your team.</div></div>
 <div class='bd' style='padding-top:3mm'>
 <div class='sec'><b>Business name</b>{ln()}</div>
 <div class='sec'><b>1. Why we have this policy</b><p>We use AI tools to save time. This policy keeps our customers' information, our money and our reputation safe while we do.</p></div>
@@ -107,7 +107,7 @@ POL=f"""<html><head><style>{CSS} .sec{{margin-top:5.2mm}} .sec b{{font-size:12pt
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page()
-        for name,html in (("Small-Business-AI-Safety-Checklist",BIZ),("One-Page-AI-Policy-Template",POL)):
+        for name,html in (("NovumAI-Small-Business-AI-Safety-Checklist",BIZ),("NovumAI-One-Page-AI-Policy-Template",POL)):
             await pg.set_content(html); await pg.wait_for_timeout(300)
             await pg.pdf(path=f"{name}.pdf",format="A4",print_background=True)
         await b.close()
