@@ -1,23 +1,19 @@
 import asyncio
 from playwright.async_api import async_playwright
 INK="#0B1226"; BLUE="#2F6BFF"; CY="#22D3EE"; VIO="#7C3AED"; PAPER="#F5F7FB"; TXT="#3A4560"
-def cube(s=100,uid="c"):
-    return f"""<svg width="{s}" height="{s}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs>
-<linearGradient id="{uid}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BF3FF"/><stop offset="1" stop-color="{CY}"/></linearGradient>
-<linearGradient id="{uid}l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C8DFF"/><stop offset="1" stop-color="#1B3FCC"/></linearGradient>
-<linearGradient id="{uid}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4C1D95"/></linearGradient></defs>
-<polygon points="50,6 90,28 50,50 10,28" fill="url(#{uid}t)"/><polygon points="10,28 50,50 50,95 10,72" fill="url(#{uid}l)"/><polygon points="90,28 50,50 50,95 90,72" fill="url(#{uid}r)"/>
-<polygon points="50,6 90,28 50,50 10,28" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/><polyline points="10,28 50,50 90,28" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.4"/><line x1="50" y1="50" x2="50" y2="95" stroke="#fff" stroke-opacity=".45" stroke-width="1.2"/>
-<polygon points="50,14 74,27 50,40 26,27" fill="#fff" fill-opacity=".22"/></svg>"""
+from fig import figure
+def cube(s=100,uid='c'):
+    if s<60: return figure(s,uid,step=9.5,lines=False,glow=False,r=(2.3,3.3),seed=3)
+    return figure(s,uid)
 CSS=f"""
 @page{{size:A4;margin:0}}*{{margin:0;padding:0;box-sizing:border-box}}
 body{{font-family:'Inter',sans-serif;color:{INK};-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .pg{{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:{PAPER}}}
 .dark{{background:radial-gradient(120% 80% at 85% 10%,#2a3fae 0%,rgba(42,63,174,0) 55%),radial-gradient(90% 70% at 0% 100%,#5b21b6 0%,rgba(91,33,182,0) 60%),linear-gradient(160deg,#0B1226 0%,#101a3d 60%,#0B1226 100%);color:#fff}}
 .logo{{display:flex;align-items:center;gap:3mm;font-family:'Inter Display','Inter';font-weight:700;font-size:15pt;letter-spacing:-.2px}} .logo i{{font-style:normal;color:{CY}}}
-.cover{{padding:20mm 20mm}} .cover .big{{position:absolute;right:-18mm;top:62mm;opacity:.98;filter:drop-shadow(0 18mm 20mm rgba(0,0,0,.45))}}
+.cover{{padding:20mm 20mm}} .cover .big{{position:absolute;right:4mm;top:50mm;opacity:.98;}}
 .kick{{font-size:10pt;letter-spacing:2.6px;text-transform:uppercase;color:{CY};font-weight:600;margin-top:58mm}}
-.cover h1{{font-family:'Inter Display','Inter';font-size:50pt;line-height:1.0;font-weight:800;letter-spacing:-1.6px;margin-top:5mm;max-width:125mm}}
+.cover h1{{font-family:'Inter Display','Inter';font-size:50pt;line-height:1.0;font-weight:800;letter-spacing:-1.6px;margin-top:5mm;max-width:112mm}}
 .cover h1 em{{font-style:normal;color:{CY}}}
 .cover .sub{{font-size:14pt;line-height:1.4;margin-top:8mm;max-width:105mm;color:#cfd8f5}}
 .stat{{position:absolute;left:20mm;right:20mm;bottom:30mm;display:flex;gap:6mm}}
@@ -47,7 +43,7 @@ def card(t,d):
     return f"<div class='card'><div class='num'>{n[0]}</div><div class='t'><b>{t}</b><span>{d}</span></div><div class='tick'></div></div>"
 FT="<div class='ft'><span>NovumAI. Practical AI safety for UK small businesses. Free to share.</span><span>novumai.to</span></div>"
 BIZ=f"""<html><head><style>{CSS}</style></head><body>
-<div class='pg dark cover'>{LOGO(38,'a')}<div class='big'>{cube(430,'b')}</div>
+<div class='pg dark cover'>{LOGO(38,'a')}<div class='big'>{cube(400,'b')}</div>
 <div class='kick'>Free guide for owners and managers</div>
 <h1>The Small Business <em>AI Safety</em> Checklist</h1>
 <div class='sub'>Ten checks. About an hour. No technical knowledge needed.</div>
@@ -76,7 +72,7 @@ BIZ=f"""<html><head><style>{CSS}</style></head><body>
 def ln(k=1): return "<div class='ln'></div>"*k
 def f(i,t,body): return f"<div class='f'><b><i>{i}</i>{t}</b>{body}</div>"
 POL=f"""<html><head><style>{CSS}</style></head><body>
-<div class='pg'><div class='dark' style='height:52mm;padding:11mm 18mm;position:relative;overflow:hidden'>{LOGO(28,'e')}<div style='position:absolute;right:6mm;top:-6mm;opacity:.95'>{cube(190,'g')}</div>
+<div class='pg'><div class='dark' style='height:52mm;padding:11mm 18mm;position:relative;overflow:hidden'>{LOGO(28,'e')}<div style='position:absolute;right:10mm;top:5mm;opacity:.95'>{cube(160,'g')}</div>
 <div style='font-family:Inter Display,Inter;font-size:30pt;font-weight:800;letter-spacing:-1px;margin-top:6mm'>Our AI Policy</div><div style='font-size:11.5pt;color:#cfd8f5;margin-top:1.5mm'>One page. Fill in the blanks, sign it, share it with your team.</div></div>
 <div class='pol'>
 <div class='f' style='margin-top:2mm'><b>Business name</b>{ln()}</div>
