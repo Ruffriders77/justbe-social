@@ -1,17 +1,17 @@
 import asyncio
 from playwright.async_api import async_playwright
 INK="#0B1226"; BLUE="#2F6BFF"; CY="#22D3EE"; VIO="#7C3AED"; PAPER="#F5F7FB"; TXT="#3A4560"
-from fig import figure
+BIG=open("head_big.txt").read(); SM=open("head_sm.txt").read(); MD=open("head_md.txt").read()
 def cube(s=100,uid='c'):
-    if s<60: return figure(s,uid,step=9.5,lines=False,glow=False,r=(2.3,3.3),seed=3)
-    return figure(s,uid)
+    src=SM if s<60 else (MD if s<300 else BIG)
+    return f"<img src='data:image/png;base64,{src}' style='height:{s}px;width:auto;display:block'>"
 CSS=f"""
 @page{{size:A4;margin:0}}*{{margin:0;padding:0;box-sizing:border-box}}
 body{{font-family:'Inter',sans-serif;color:{INK};-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .pg{{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:{PAPER}}}
 .dark{{background:radial-gradient(120% 80% at 85% 10%,#2a3fae 0%,rgba(42,63,174,0) 55%),radial-gradient(90% 70% at 0% 100%,#5b21b6 0%,rgba(91,33,182,0) 60%),linear-gradient(160deg,#0B1226 0%,#101a3d 60%,#0B1226 100%);color:#fff}}
 .logo{{display:flex;align-items:center;gap:3mm;font-family:'Inter Display','Inter';font-weight:700;font-size:15pt;letter-spacing:-.2px}} .logo i{{font-style:normal;color:{CY}}}
-.cover{{padding:20mm 20mm}} .cover .big{{position:absolute;right:4mm;top:50mm;opacity:.98;}}
+.cover{{padding:20mm 20mm}} .cover .big{{position:absolute;right:-5mm;top:46mm;opacity:.98;}}
 .kick{{font-size:10pt;letter-spacing:2.6px;text-transform:uppercase;color:{CY};font-weight:600;margin-top:58mm}}
 .cover h1{{font-family:'Inter Display','Inter';font-size:50pt;line-height:1.0;font-weight:800;letter-spacing:-1.6px;margin-top:5mm;max-width:112mm}}
 .cover h1 em{{font-style:normal;color:{CY}}}
@@ -43,7 +43,7 @@ def card(t,d):
     return f"<div class='card'><div class='num'>{n[0]}</div><div class='t'><b>{t}</b><span>{d}</span></div><div class='tick'></div></div>"
 FT="<div class='ft'><span>NovumAI. Practical AI safety for UK small businesses. Free to share.</span><span>novumai.to</span></div>"
 BIZ=f"""<html><head><style>{CSS}</style></head><body>
-<div class='pg dark cover'>{LOGO(38,'a')}<div class='big'>{cube(400,'b')}</div>
+<div class='pg dark cover'>{LOGO(38,'a')}<div class='big'>{cube(470,'b')}</div>
 <div class='kick'>Free guide for owners and managers</div>
 <h1>The Small Business <em>AI Safety</em> Checklist</h1>
 <div class='sub'>Ten checks. About an hour. No technical knowledge needed.</div>
@@ -72,7 +72,7 @@ BIZ=f"""<html><head><style>{CSS}</style></head><body>
 def ln(k=1): return "<div class='ln'></div>"*k
 def f(i,t,body): return f"<div class='f'><b><i>{i}</i>{t}</b>{body}</div>"
 POL=f"""<html><head><style>{CSS}</style></head><body>
-<div class='pg'><div class='dark' style='height:52mm;padding:11mm 18mm;position:relative;overflow:hidden'>{LOGO(28,'e')}<div style='position:absolute;right:10mm;top:5mm;opacity:.95'>{cube(160,'g')}</div>
+<div class='pg'><div class='dark' style='height:52mm;padding:11mm 18mm;position:relative;overflow:hidden'>{LOGO(28,'e')}<div style='position:absolute;right:12mm;top:4mm;opacity:.95'>{cube(170,'g')}</div>
 <div style='font-family:Inter Display,Inter;font-size:30pt;font-weight:800;letter-spacing:-1px;margin-top:6mm'>Our AI Policy</div><div style='font-size:11.5pt;color:#cfd8f5;margin-top:1.5mm'>One page. Fill in the blanks, sign it, share it with your team.</div></div>
 <div class='pol'>
 <div class='f' style='margin-top:2mm'><b>Business name</b>{ln()}</div>
